@@ -1,0 +1,1023 @@
+@charset "UTF-8";
+@use'./_mixin.scss' as mx;
+
+$green: #7AB543;
+$dill-green: #0F8540;
+$yellow: #F0B916;
+$pop-yellow: #EDED15;
+$yeast-yellow: #F1CB73;
+$orange: #E38424;
+$red: #D6242A;
+$blue: #39BBC4;
+$brown: #B56918;
+$black: #444444;
+$cream: #FFEBAE;
+$white: #F1EDDF;
+
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-size: 1.6rem;
+    letter-spacing: 0.16rem;
+    color: $black;
+    background-color: $white;
+    overflow-x: hidden;
+}
+
+h2 {
+    font-family: "Titan One", sans-serif;
+    font-size: 4rem;
+    font-weight: 400;
+
+    @include mx.tb {
+        font-size: 3rem;
+    }
+
+    @include mx.sp {
+        font-size: 2.4rem;
+    }
+
+}
+
+p {
+    font-family: "Raleway", sans-serif;
+}
+
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: $black;
+    display: inline-block;
+}
+
+img {
+    width: 100%;
+    vertical-align: bottom;
+    object-fit: cover;
+}
+
+.wrapper {
+    max-width: 860px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+.header-flex {
+    max-width: 1024px;
+    margin-inline: auto;
+    padding-inline: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+
+    .menu-left,
+    .menu-right {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+
+        a {
+            background-color: $white;
+            border-radius: 50%;
+            padding: 15px 10px;
+            color: $brown;
+            font-weight: 700;
+
+            &:hover {
+                background-color: $brown;
+                color: $white;
+            }
+        }
+    }
+
+    h1 {
+        max-width: 200px;
+    }
+
+    @include mx.tb {
+        display: none;
+    }
+}
+
+.hamburger {
+    width: 40px;
+    height: 40px;
+    margin: 10px 20px;
+    position: relative;
+    z-index: 20;
+    transition: 0.5s;
+    display: none;
+
+    @include mx.tb {
+        display: block;
+    }
+
+    span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 2px;
+        background-color: $white;
+        transition: 0.5s;
+
+        &:nth-child(1) {
+            top: 20%;
+        }
+
+        &:nth-child(2) {
+            top: 50%;
+        }
+
+        &:nth-child(3) {
+            top: 80%
+        }
+    }
+}
+
+.hamburger-menu {
+    display: none;
+    position: fixed;
+    top: 120px;
+    left: 60px;
+    z-index: 10;
+
+    li {
+        margin-bottom: 20px;
+
+        a {
+            color: $brown;
+            font-weight: 600;
+        }
+    }
+}
+
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: $white;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.5s;
+    display: none;
+}
+
+.open {
+    .hamburger {
+        span {
+            background-color: $brown;
+
+            &:nth-child(1) {
+                top: 50%;
+                rotate: (315deg);
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                top: 50%;
+                rotate: (-315deg);
+            }
+        }
+    }
+
+    .hamburger-menu {
+        display: block;
+        z-index: 20;
+    }
+
+    .mask {
+        opacity: 0.9;
+        display: block;
+    }
+}
+
+#top {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+
+    .firstview {
+        position: absolute;
+        inset: 0;
+        z-index: -10;
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fv--current {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 10;
+            /* 現在表示が下（次が上） */
+        }
+
+        .fv {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    /* ===== ミニポップコーンボタン ===== */
+    .flavor-buttons {
+        --radius: 200px;
+        position: absolute;
+        right: 18%;
+        bottom: 20%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        margin: 40px auto 0;
+        list-style: none;
+        padding: 0;
+        z-index: 5;
+
+        @include mx.tb {
+            right: 8px;
+            top: 60%;
+            bottom: auto;
+            transform: translateY(-50%);
+            width: auto;
+            height: auto;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @include mx.sp {
+            position: static; 
+            inset: auto; 
+            transform: none;
+            width: 100%;
+            height: auto;
+            margin-top: 30px; 
+            padding: 0;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap; 
+            justify-content: center; 
+            align-items: center;
+            gap: 8px; 
+            z-index: auto; 
+        }
+
+        li {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+
+            @include mx.tb {
+                position: static;
+                transform: none;
+            }
+
+            @include mx.sp {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                transform: none !important;
+                display: flex;
+            }
+
+            .flavor-btn {
+                display: grid;
+                place-items: center;
+                width: 100px;
+                height: 100px;
+                cursor: pointer;
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+
+                @include mx.tb {
+                    width: 80px;
+                    height: 80px;
+                    max-height: 80svh;
+                }
+
+                @include mx.sp {
+                    display: inline-flex;
+                    width: 56px;
+                    height: 56px;
+                    /* place-items は grid 用なので flex では無効 */
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+        }
+
+        /* ▼ JSで .is-col / .is-row をflavor-buttons自体に付ける想定に修正 */
+        &.is-col>li {
+            position: static !important;
+            transform: none !important;
+        }
+
+        &.is-row {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            align-items: center;
+
+            >li {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                transform: none !important;
+            }
+        }
+    }
+
+    h2 {
+        text-align: center;
+        margin-inline: auto;
+        padding-top: 50px;
+        font-size: 6.0rem;
+        color: #ffff;
+        font-weight: 500;
+        max-width: 1000px;
+
+        @include mx.tb {
+            padding-top: 0;
+        }
+
+        @include mx.sp {
+            font-size: 3.4rem;
+            padding-top: 20px;
+        }
+    }
+}
+
+// #top 画面切り替え
+.fv--next {
+    --cx: 50%;
+    --cy: 50%;
+    clip-path: circle(0 at var(--cx) var(--cy));
+    -webkit-clip-path: circle(0 at var(--cx) var(--cy));
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 20;
+    pointer-events: none;
+
+    &.is-revealing {
+        animation: fv-reveal-slow-snap 3.8s ease-out forwards;
+    }
+}
+
+@keyframes fv-reveal-slow-snap {
+
+    /* 開始（0%） */
+    0% {
+        clip-path: circle(0 at var(--cx) var(--cy));
+        -webkit-clip-path: circle(0 at var(--cx) var(--cy));
+    }
+
+    70% {
+        clip-path: circle(120vmax at var(--cx) var(--cy));
+        /* ほぼ覆うが少し余裕を残す */
+        -webkit-clip-path: circle(120vmax at var(--cx) var(--cy));
+    }
+
+    /* ラスト0.2sで“パッ”と全画面（スナップ） */
+    100% {
+        clip-path: circle(160vmax at var(--cx) var(--cy));
+        -webkit-clip-path: circle(160vmax at var(--cx) var(--cy));
+    }
+}
+
+#yoast {
+    width: 100vw;
+    height: 800px;
+    background-image: url(../img/yoast_bg.png);
+    background-size: 100% 100%;
+    background-repeat: none;
+    background-position: center center;
+    position: relative;
+
+    @include mx.tb {
+        height: 700px;
+    }
+
+    .yoast_flex {
+        max-width: 1024px;
+        margin-inline: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5%;
+        padding-block: 100px;
+
+        @include mx.tb {
+            padding-block: 40px;
+        }
+
+        @include mx.sp {
+            display: block;
+            margin-inline: auto;
+            padding-inline: 20px;
+        }
+    }
+
+    .yoast_img {
+        width: 40%;
+
+        @include mx.sp {
+            display: none;
+        }
+    }
+
+    .text {
+        max-width: 580px;
+        margin: 2% 4% 0 0;
+
+        @include mx.tb {
+            width: 60%;
+            margin: 50px 30px 0 0;
+        }
+
+        @include mx.sp {
+            width: 100%;
+            margin: 0;
+        }
+
+        h2 {
+            color: $brown;
+
+            @include mx.sp {
+                text-align: center;
+            }
+        }
+
+        p {
+            margin-top: 40px;
+            line-height: 2.5;
+
+            @include mx.tb {
+                line-height: 2;
+            }
+
+            @include mx.sp {
+                text-align: center;
+            }
+        }
+    }
+
+    .pop-divider {
+        position: absolute;
+        right: 0;
+        bottom: -200px;
+
+        @include mx.tb {
+            bottom: -90px;
+        }
+
+        @include mx.sp {
+            bottom: -40px;
+        }
+
+        img {
+            width: 400px;
+
+            @include mx.tb {
+                width: 280px;
+            }
+
+            @include mx.sp {
+                width: 180px;
+            }
+        }
+    }
+}
+
+#benefits {
+    background-color: $yeast-yellow;
+    padding-top: 20px;
+
+    .text {
+        text-align: center;
+        margin-top: 100px;
+
+        @include mx.tb {
+            margin-top: 40px;
+        }
+
+        h2 {
+            color: $brown;
+        }
+
+        p {
+            margin-top: 30px;
+            line-height: 2.5;
+        }
+    }
+}
+
+// #benefits #oils共通パート
+.icons {
+    padding-top: 50px;
+    padding-bottom: 150px;
+
+    @include mx.tb {
+        padding-bottom: 60px;
+    }
+
+    ul {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5%;
+
+        li {
+            max-width: 150px;
+            text-align: center;
+
+            p {
+                color: $brown;
+                font-weight: 700;
+                margin-top: 16px;
+            }
+        }
+    }
+}
+
+#oils {
+    background-color: $white;
+
+    .text {
+        text-align: center;
+
+        h2 {
+            color: $green;
+        }
+
+        p {
+            margin-top: 30px;
+            line-height: 2.5;
+        }
+    }
+
+    .icons {
+        padding-bottom: 0;
+
+        li {
+            width: 250px;
+        }
+    }
+}
+
+#flavor-strip {
+    --slides: 7;
+    --bg: $white;
+    background: var(--bg);
+    position: relative;
+    height: calc(100svh * var(--slides) + 50svh);
+    overflow: clip;
+    overscroll-behavior: contain;
+
+    @include mx.tb {
+        height: auto;
+        overflow: visible;
+        padding-top: 100px;
+    }
+
+    @include mx.sp {
+        padding-top: 80px;
+    }
+
+    /* 固定キャンバス */
+    .strip-sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        /* 親と単位を合わせる */
+        overflow: hidden;
+
+        @include mx.tb {
+            position: static;
+            height: auto;
+            overflow: auto;
+        }
+    }
+
+    /* 横一列に並べるトラック */
+    .strip-track {
+        display: flex;
+        height: 100%;
+        width: calc(70vw * var(--slides));
+        /* アイテム幅 × 枚数 */
+        transform: translateX(0);
+        will-change: transform;
+
+        @include mx.tb {
+            width: 100%;
+            height: auto;
+            display: grid;
+            gap: 16px;
+            place-content: center;
+        }
+    }
+
+    /* 1枚分 */
+    .strip-item {
+        width: 70vw;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        position: relative;
+        isolation: isolate;
+
+        &:hover .item {
+            transform: translateY(-15px);
+
+            @include mx.tb {
+                transform: none;
+            }
+        }
+
+        &:hover .burst {
+            opacity: 1;
+            transform: translate(-50%, -4%) scale(1) rotate(.8deg);
+            clip-path: inset(0 0 0 0);
+            filter: drop-shadow(0 16px 36px rgba (0, 0, 0, .16));
+            animation: pop-wiggle .9s ease-out both;
+
+            @include mx.tb {
+                opacity: 0;
+                clip-path: inset(60% 0 0 0);
+                transform: translate(-50%, 6%) scale(.92);
+            }
+        }
+    }
+
+    .item {
+        max-width: min(92vw, 800px);
+        max-height: 86svh;
+        object-fit: contain;
+        transition: transform .25s ease;
+        position: relative;
+        z-index: 20;
+        transition: transform .25s ease;
+
+        &:nth-child(6) img {
+            max-width: min(92vw, 1000px);
+        }
+
+        @include mx.tb {
+            max-width: min(92vw, 560px);
+            /* 好みで 520〜600px */
+            max-height: none;
+            object-fit: contain;
+        }
+    }
+
+    .burst {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%, 6%) scale(.92) rotate(-1deg);
+        width: 110%;
+        max-width: none;
+        opacity: 0;
+        z-index: 10;
+        /* 下からスッと現れるクリップ（角丸で自然に） */
+        clip-path: inset(60% 0 0 0 round 50px);
+        transition:
+            opacity .25s ease,
+            transform .30s cubic-bezier(.2, .7, .2, 1),
+            clip-path .30s cubic-bezier(.2, .7, .2, 1);
+
+        @include mx.tb {
+            display: none;
+        }
+    }
+
+    /* タイトルスライド */
+    .title-slide {
+        justify-items: start;
+        align-content: center;
+
+        @include mx.tb {
+            justify-items: center;
+            align-content: center;
+        }
+    }
+
+    .title-big {
+        margin-left: clamp(16px, 6vw, 90px);
+        font-size: clamp(40px, 9vw, 120px);
+        font-weight: 900;
+        line-height: .9;
+        color: $brown;
+        text-align: left;
+
+        @include mx.tb {
+            margin-left: auto;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+    }
+
+    .tilt {
+        display: inline-block;
+        padding: .08em .32em;
+        background: $yeast-yellow;
+        color: #fff;
+        transform: rotate(-6deg);
+        border-radius: .25em;
+    }
+}
+
+@keyframes pop-wiggle {
+    0% {
+        transform: translate(-50%, 8%) scale(.94) rotate(-1.2deg);
+    }
+
+    55% {
+        transform: translate(-50%, -6%) scale(1.05) rotate(1.2deg);
+    }
+
+    100% {
+        transform: translate(-50%, -4%) scale(1) rotate(.8deg);
+    }
+}
+
+
+#story {
+    width: 100%;
+    height: 100vh;
+    background-color: $white;
+    background-image: url(../img/story_bg.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center center;
+    text-align: center;
+    display: grid;
+    /* これで中身を中央に */
+    place-items: center;
+
+    @include mx.tb {
+        height: auto;
+        padding-bottom: 80px;
+        background-repeat: repeat;
+        padding: 56px 5vw 72px;
+
+    }
+
+    .inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8%;
+        background-color: $cream;
+        width: min(1000px, 92vw);
+        margin-inline: auto;
+        border-radius: 20px;
+        padding: 80px 50px;
+
+        @include mx.tb {
+            flex-direction: column;
+        }
+
+        @include mx.sp {
+            padding: 40px 25px;
+        }
+
+        .picture {
+            width: 50%;
+
+            @include mx.tb {
+                width: 100%;
+                padding-bottom: 30px;
+            }
+
+            img {
+                border-radius: 50%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        .text {
+            width: 40%;
+
+            @include mx.tb {
+                width: 100%
+            }
+
+            h2 {
+                color: $orange;
+            }
+
+            p {
+                text-align: left;
+                margin-top: 30px;
+
+                @include mx.sp {
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+}
+
+#ig {
+    background-image: url(../img/ig_bg.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 100%;
+    padding: clamp(48px, 8vw, 96px) 0;
+    position: relative;
+    display: grid;
+    --grid-max: 500px;
+    --grid-gap: clamp(4px, 5px, 10px);
+
+    .ig-grid {
+        width: min(748px, 80vw);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(6px, 1.2vw, 12px);
+
+        li {
+            aspect-ratio: 1 / 1;
+            line-height: 0;
+
+            a,
+            img {
+                display: block;
+                height: 100%;
+                object-fit: cover;
+                vertical-align: top;
+            }
+        }
+    }
+}
+
+#faq {
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+    padding-bottom: 200px;
+
+    @include mx.tb {
+        padding-bottom: 60px;
+    }
+
+    video {
+        position: absolute;
+        inset: 0;
+        width: 100vw;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 0;
+        z-index: -10;
+        vertical-align: bottom;
+    }
+
+    h2 {
+        margin-inline: auto;
+        color: $green;
+        max-width: 800px;
+        text-align: center;
+        margin-block: 400px 40px;
+        font-size: 8rem;
+
+        @include mx.tb {
+            margin-block: 200px 40px;
+        }
+
+        @include mx.sp {
+            font-size: 3.4rem;
+        }
+    }
+
+    .faq_items {
+        max-width: 800px;
+        margin-inline: auto;
+        padding-bottom: 20px;
+        padding-inline: 20px;
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid $green;
+            padding: 16px 18px;
+            background-color: $white;
+
+
+            .arrow {
+                display: block;
+                transition: transform 0.3s ease;
+                color: $green;
+                margin-left: 10px;
+            }
+        }
+    }
+
+    .faq_items.active {
+        .arrow {
+            transform: rotate(180deg);
+        }
+    }
+
+    .answer {
+        display: none;
+        padding: 16px 18px;
+        border: 2px solid $green;
+        padding: 16px 18px;
+        background-color: rgba(122, 181, 67, 0.8);
+
+    }
+
+}
+
+footer {
+    background-color: $brown;
+
+    .footer_img {
+        max-width: 200px;
+    }
+
+    small {
+        color: $white;
+        margin-inline: auto;
+        text-align: center;
+        display: block;
+        padding-block: 20px;
+    }
+
+    .header-flex {
+        padding-top: 0;
+    }
+}
+
+.to-top {
+    position: fixed;
+    right: clamp(12px, 3vw, 24px);
+    bottom: clamp(12px, 3vw, 24px);
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: 1px solid $white;
+    background: $brown;
+    color: $white;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    /* 非表示時はクリック不可 */
+    transition: opacity .25s ease, transform .25s ease;
+
+    @include mx.tb {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+}
+
+/* 表示状態 */
+.to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
